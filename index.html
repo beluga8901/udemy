@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airvincible Education — Remote Teaching &amp; Content Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #030305;
+      --bg-obsidian: #07070b;
+      --bg-surface: #0d0c14;
+      --bg-elevated: #141221;
+      --border-glass: rgba(168, 85, 247, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #faf8ff;
+      --text-secondary: #b6aecf;
+      --text-muted: #787094;
+      --purple-neon: #a855f7;
+      --purple-bright: #c084fc;
+      --purple-deep: #7e22ce;
+      --violet-glow: #8b5cf6;
+      --gloss-grad: linear-gradient(135deg, #c084fc 0%, #9333ea 48%, #6b21a8 100%);
+      --gloss-shine: linear-gradient(115deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0) 70%);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+
+      /* Slightly Transparent Landscape Education Background Image */
+      --hero-bg-image: url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80");
+      --hero-bg-opacity: 0.24;
+      --hero-bg-blur: 1.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #7e22ce, #c084fc, #e879f9);
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.85);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Animated Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(192, 132, 252, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(88, 28, 135, 0.18), transparent 50%),
+        var(--bg-void);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.45;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -80px;
+      background: rgba(147, 51, 234, 0.35);
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      top: 38%;
+      right: -140px;
+      background: rgba(126, 34, 206, 0.28);
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      bottom: 5%;
+      left: 18%;
+      background: rgba(192, 132, 252, 0.2);
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -32px) scale(1.08); }
+      100% { transform: translate(-20px, 24px) scale(0.96); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Glossy Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(5, 5, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gloss-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55), inset 0 1px 1px rgba(255,255,255,0.5);
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gloss-shine);
+    }
+
+    .brand-logo span em {
+      font-style: normal;
+      color: var(--purple-bright);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--gloss-grad);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Purple Gloss APK Download Button */
+    .btn-gloss {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gloss-grad);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(147, 51, 234, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gloss::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 70% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-gloss:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 14px 36px rgba(168, 85, 247, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-gloss:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-gloss.btn-xl {
+      padding: 16px 30px;
+      font-size: 1.02rem;
+      border-radius: 15px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 24px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: var(--purple-bright);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Section with Slightly Transparent Landscape Background Image */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-landscape-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--hero-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: var(--hero-bg-opacity);
+      filter: blur(var(--hero-bg-blur)) saturate(1.2);
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .hero-landscape-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(126, 34, 206, 0.28), rgba(3, 3, 5, 0.78) 68%),
+        linear-gradient(to bottom, rgba(3, 3, 5, 0.45) 0%, rgba(3, 3, 5, 0.72) 70%, var(--bg-void) 100%);
+      pointer-events: none;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      color: var(--purple-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 0 24px rgba(147, 51, 234, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    .pulse-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d8b4fe;
+      position: relative;
+    }
+
+    .pulse-ring::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #c084fc;
+      animation: pulseWave 1.8s infinite;
+    }
+
+    @keyframes pulseWave {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5.4vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      max-width: 880px;
+      margin: 0 auto 22px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .gloss-text {
+      background: linear-gradient(120deg, #ffffff 10%, #d8b4fe 45%, #a855f7 80%, #e879f9 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: var(--text-secondary);
+      max-width: 690px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .apk-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Animated Counters Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 56px;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-box {
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 18, 38, 0.9), rgba(9, 8, 16, 0.95));
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .metric-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gloss-grad);
+      opacity: 0.85;
+    }
+
+    .metric-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple-bright);
+    }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Right-to-Left Running Partner Marquee */
+    .marquee-band {
+      padding: 46px 0;
+      background: rgba(10, 9, 18, 0.85);
+      border-top: 1px solid var(--border-glass);
+      border-bottom: 1px solid var(--border-glass);
+      backdrop-filter: blur(12px);
+    }
+
+    .marquee-title {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--purple-bright);
+      margin-bottom: 24px;
+    }
+
+    .marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+    }
+
+    .marquee-belt {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      animation: rightToLeftSlide 26s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-belt {
+      animation-play-state: paused;
+    }
+
+    @keyframes rightToLeftSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 215px;
+      padding: 12px 18px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(24, 19, 43, 0.92), rgba(11, 10, 20, 0.95));
+      border: 1px solid rgba(168, 85, 247, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple-bright);
+      box-shadow: 0 10px 24px rgba(147, 51, 234, 0.32);
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-chip-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-chip-text small {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 90px 0;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 54px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 10px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .sec-head p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Portrait Image Slide Showcase Above "From Demo to Remote Salary" */
+    .portrait-showcase {
+      margin-bottom: 52px;
+      padding: 26px 20px 28px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(160deg, rgba(20, 16, 36, 0.85), rgba(8, 7, 15, 0.94));
+      border: 1px solid var(--border-glass);
+    }
+
+    .portrait-showcase-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .portrait-showcase-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+    }
+
+    .portrait-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .slide-btn:hover {
+      background: var(--purple-neon);
+      transform: translateY(-2px);
+    }
+
+    .portrait-track-wrap {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .portrait-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: portraitSlideLoop 30s linear infinite;
+    }
+
+    .portrait-track-wrap:hover .portrait-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes portraitSlideLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Bold White Outer Line on Theme Portrait Cards */
+    .portrait-slide {
+      position: relative;
+      width: 225px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 22px rgba(168, 85, 247, 0.28);
+      overflow: hidden;
+      background: #120e24;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .portrait-slide {
+        width: 245px;
+      }
+    }
+
+    .portrait-slide:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.75), 0 0 28px rgba(192, 132, 252, 0.5);
+    }
+
+    .portrait-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 14px 12px;
+      background: linear-gradient(to top, rgba(6, 4, 14, 0.92), rgba(6, 4, 14, 0.35) 70%, transparent);
+      text-align: left;
+    }
+
+    .portrait-caption strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .portrait-caption span {
+      font-size: 0.74rem;
+      color: #e9d5ff;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .gloss-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(23, 19, 41, 0.88), rgba(9, 8, 17, 0.94));
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 30px 24px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gloss-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(192, 132, 252, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .gloss-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--purple-bright);
+      box-shadow: 0 20px 44px -10px rgba(126, 34, 206, 0.45);
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--gloss-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 22px rgba(147, 51, 234, 0.45);
+    }
+
+    .gloss-card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .gloss-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .earning-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+    }
+
+    /* Workflow Steps */
+    .workflow-step {
+      background: rgba(14, 12, 24, 0.86);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .workflow-step:hover {
+      border-color: var(--border-glass);
+      transform: translateY(-4px);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.14);
+      padding: 4px 10px;
+      border-radius: 7px;
+      margin-bottom: 14px;
+    }
+
+    .workflow-step h4 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .workflow-step p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Mid-Page Glossy App Banner */
+    .app-banner {
+      margin-top: 48px;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.28) 0%, rgba(20, 16, 38, 0.95) 55%, rgba(88, 28, 135, 0.26) 100%);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      border-radius: var(--radius-xl);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 20px 50px rgba(88, 28, 135, 0.32);
+    }
+
+    @media (min-width: 860px) {
+      .app-banner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .app-banner h3 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .app-banner p {
+      color: var(--text-secondary);
+      max-width: 610px;
+      font-size: 0.96rem;
+    }
+
+    /* Reviews Section */
+    .stars-purple {
+      color: #d8b4fe;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .review-quote {
+      color: #f3e8ff;
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+
+    .review-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar-gloss {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gloss-grad);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+    }
+
+    .review-meta strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .review-meta span {
+      font-size: 0.78rem;
+      color: var(--purple-bright);
+      font-weight: 600;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: rgba(15, 13, 26, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--border-glass);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 18px 22px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .faq-plus {
+      font-size: 1.3rem;
+      color: var(--purple-bright);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-panel-inner {
+      padding: 0 22px 18px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Company Info Section */
+    .company-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .company-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .company-copy h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .company-copy p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .perks-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin: 22px 0 28px;
+    }
+
+    .perks-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .perks-list li span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple-bright);
+      box-shadow: 0 0 10px var(--purple-neon);
+      flex-shrink: 0;
+    }
+
+    .spec-sheet {
+      background: linear-gradient(160deg, rgba(22, 18, 39, 0.92), rgba(9, 8, 17, 0.96));
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .spec-sheet h3 {
+      font-size: 1.18rem;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+    }
+
+    .spec-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .spec-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+      color: #f3e8ff;
+    }
+
+    /* Final CTA */
+    .final-band {
+      padding: 20px 0 88px;
+    }
+
+    .final-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.24), rgba(14, 11, 26, 0.96), rgba(126, 34, 206, 0.24));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 26px;
+      padding: 52px 24px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(107, 33, 168, 0.35);
+    }
+
+    .final-box h2 {
+      font-size: clamp(1.8rem, 3.8vw, 2.65rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .final-box p {
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin: 0 auto 30px;
+    }
+
+    /* Footer */
+    footer {
+      background: #020204;
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 0 28px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .footer-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--purple-bright);
+    }
+
+    .footer-copy {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .apk-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      max-width: 390px;
+      margin-left: auto;
+      background: #140f26;
+      border: 1px solid var(--purple-bright);
+      color: #ffffff;
+      padding: 15px 18px;
+      border-radius: 15px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75), 0 0 24px rgba(168, 85, 247, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .apk-toast.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gloss-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Dark Black + Purple Gloss Ambient Motion Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="brand-mark">AE</div>
+        <span>Airvincible <em>Education</em></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#partners">Partners</a>
+        <a href="#roles">Roles &amp; Pay</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">Company</a>
+      </nav>
+
+      <!-- APK Download #1 (Header) -->
+      <a href="udemy.apk" download="udemy.apk" class="btn-gloss" onclick="startApkDownload(event)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Teacher Admin App</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Slightly Transparent Landscape Background Image -->
+  <section class="hero">
+    <div class="hero-landscape-bg" aria-hidden="true"></div>
+    <div class="hero-landscape-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="pill-status reveal visible">
+        <span class="pulse-ring"></span>
+        <span>Remote Teaching &amp; Content Cohorts Live • 2026</span>
+      </div>
+
+      <h1 class="reveal visible">
+        Launch Your Remote Teaching Career with <span class="gloss-text">Airvincible Education</span>
+      </h1>
+
+      <p class="hero-sub reveal visible">
+        Step into live interactive classes, recorded course production, and academic mentorship across leading learning platforms—earning reliable monthly remote income from anywhere.
+      </p>
+
+      <div class="hero-cta-row reveal visible">
+        <!-- APK Download #2 (Hero Primary Button) -->
+        <a href="udemy.apk" download="udemy.apk" class="btn-gloss btn-xl" onclick="startApkDownload(event)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Teacher Admin App</span>
+        </a>
+
+        <a href="#roles" class="btn-ghost">Explore Opportunities</a>
+      </div>
+
+      <div class="apk-caption reveal visible">
+        <span>⚡ Instant APK Package (udemy.apk)</span>
+        <span>•</span>
+        <span>📱 Android Teacher Admin Portal</span>
+        <span>•</span>
+        <span>💼 Live Classes, Video Courses &amp; Mentorship</span>
+      </div>
+
+      <!-- Animated Counters -->
+      <div class="metrics-grid reveal">
+        <div class="metric-box">
+          <strong class="metric-value counter" data-target="5200" data-suffix="+">0</strong>
+          <span class="metric-label">Onboarded Educators</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-value counter" data-target="12" data-suffix="+">0</strong>
+          <span class="metric-label">Partner Learning Platforms</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-value">₹35k–₹1.2L</strong>
+          <span class="metric-label">Monthly Remote Payouts</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-value counter" data-target="48" data-suffix="h">0</strong>
+          <span class="metric-label">Average Demo Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right-to-Left Running Partner Logo Slide -->
+  <div id="partners" class="marquee-band">
+    <div class="container">
+      <p class="marquee-title">Connected Learning &amp; Course Platforms</p>
+    </div>
+
+    <div class="marquee-viewport">
+      <div class="marquee-belt">
+        <!-- Sequence A -->
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/allen.ac.in" alt="Allen Career Institute logo" onerror="this.replaceWith(makeFallbackBadge('ALLEN'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Allen</strong>
+            <small>Test Prep &amp; Classroom</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/udemy.com" alt="Udemy logo" onerror="this.replaceWith(makeFallbackBadge('UDEMY'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Udemy</strong>
+            <small>On-Demand Video Courses</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/pw.live" alt="Physics Wallah logo" onerror="this.replaceWith(makeFallbackBadge('PW'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Physics Wallah</strong>
+            <small>JEE, NEET &amp; Boards</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/unacademy.com" alt="Unacademy logo" onerror="this.replaceWith(makeFallbackBadge('UN'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Unacademy</strong>
+            <small>Live &amp; Special Classes</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/vedantu.com" alt="Vedantu logo" onerror="this.replaceWith(makeFallbackBadge('VED'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Vedantu</strong>
+            <small>Live Interactive Batches</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/coursera.org" alt="Coursera logo" onerror="this.replaceWith(makeFallbackBadge('CR'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Coursera</strong>
+            <small>Skill &amp; Tech Modules</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/upgrad.com" alt="upGrad logo" onerror="this.replaceWith(makeFallbackBadge('UG'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>upGrad</strong>
+            <small>Career &amp; Cohort Mentors</small>
+          </div>
+        </div>
+
+        <div class="brand-chip">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/byjus.com" alt="BYJU'S logo" onerror="this.replaceWith(makeFallbackBadge('BYJ'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>BYJU’S</strong>
+            <small>K-12 Concept Sessions</small>
+          </div>
+        </div>
+
+        <!-- Sequence B (Exact Loop Duplicate) -->
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/allen.ac.in" alt="" onerror="this.replaceWith(makeFallbackBadge('ALLEN'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Allen</strong>
+            <small>Test Prep &amp; Classroom</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/udemy.com" alt="" onerror="this.replaceWith(makeFallbackBadge('UDEMY'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Udemy</strong>
+            <small>On-Demand Video Courses</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/pw.live" alt="" onerror="this.replaceWith(makeFallbackBadge('PW'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Physics Wallah</strong>
+            <small>JEE, NEET &amp; Boards</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/unacademy.com" alt="" onerror="this.replaceWith(makeFallbackBadge('UN'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Unacademy</strong>
+            <small>Live &amp; Special Classes</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/vedantu.com" alt="" onerror="this.replaceWith(makeFallbackBadge('VED'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Vedantu</strong>
+            <small>Live Interactive Batches</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/coursera.org" alt="" onerror="this.replaceWith(makeFallbackBadge('CR'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>Coursera</strong>
+            <small>Skill &amp; Tech Modules</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/upgrad.com" alt="" onerror="this.replaceWith(makeFallbackBadge('UG'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>upGrad</strong>
+            <small>Career &amp; Cohort Mentors</small>
+          </div>
+        </div>
+
+        <div class="brand-chip" aria-hidden="true">
+          <div class="brand-logo-wrap">
+            <img src="https://logo.clearbit.com/byjus.com" alt="" onerror="this.replaceWith(makeFallbackBadge('BYJ'))" />
+          </div>
+          <div class="brand-chip-text">
+            <strong>BYJU’S</strong>
+            <small>K-12 Concept Sessions</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teaching Roles & Earning Streams -->
+  <section id="roles">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Remote Educator Tracks</span>
+        <h2>Multiple Ways to Teach &amp; Earn Monthly</h2>
+        <p>Match your teaching style with live cohorts, recorded video production, or academic guidance roles across top digital classrooms.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="gloss-card reveal">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </div>
+          <h3>Live Online Sessions</h3>
+          <p>Host interactive classes for school boards, JEE/NEET aspirants, programming, or spoken English with real-time student engagement.</p>
+          <span class="earning-pill">₹650 – ₹1,850 / Session</span>
+        </div>
+
+        <div class="gloss-card reveal">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+          </div>
+          <h3>Recorded Content Studio</h3>
+          <p>Record high-clarity video lessons, chapter series, and skill courses from home for Udemy, Coursera, and partner course catalogs.</p>
+          <span class="earning-pill">Monthly Retainer + Bonus</span>
+        </div>
+
+        <div class="gloss-card reveal">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <h3>Doubt Solving &amp; Assessments</h3>
+          <p>Guide students through problem sets, review test papers, and host focused doubt-clearing hours on flexible evening or weekend slots.</p>
+          <span class="earning-pill">₹30,000 – ₹58,000 / Month</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Workflow + Portrait Slide Above Heading + Mid-Page App Download Banner -->
+  <section id="workflow" style="padding-top: 20px;">
+    <div class="container">
+
+      <!-- 5-Portrait Image Slide with Bold White Theme Outline (Students, Study & Teaching) -->
+      <div class="portrait-showcase reveal">
+        <div class="portrait-showcase-top">
+          <span class="portrait-showcase-label">Students, Study &amp; Teaching Portraits</span>
+          <div class="portrait-controls">
+            <button type="button" class="slide-btn" aria-label="Slide left" onclick="nudgePortraitSlide(-1)">‹</button>
+            <button type="button" class="slide-btn" aria-label="Pause or resume slide" id="toggleSlideBtn" onclick="togglePortraitAuto()">❚❚</button>
+            <button type="button" class="slide-btn" aria-label="Slide right" onclick="nudgePortraitSlide(1)">›</button>
+          </div>
+        </div>
+
+        <div class="portrait-track-wrap">
+          <div class="portrait-track" id="portraitTrack">
+            <!-- Set 1: 5 Education / Student / Study Portraits -->
+            <div class="portrait-slide">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="Students preparing together for exam batches" />
+              <div class="portrait-caption">
+                <strong>Exam Prep Cohorts</strong>
+                <span>Allen &amp; Test Prep</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide">
+              <img src="https://images.unsplash.com/photo-1544717305-2782trim-80?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80'" alt="Focused student studying with notes" />
+              <div class="portrait-caption">
+                <strong>Focused Learners</strong>
+                <span>Live Doubt Sessions</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Online instructor teaching on laptop" />
+              <div class="portrait-caption">
+                <strong>Online Faculty</strong>
+                <span>Udemy &amp; Live Classes</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="Student taking notes and solving problems" />
+              <div class="portrait-caption">
+                <strong>Practice &amp; Notes</strong>
+                <span>Structured Modules</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide">
+              <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=80" alt="Student reading books in study space" />
+              <div class="portrait-caption">
+                <strong>Guided Mentorship</strong>
+                <span>Remote Academic Support</span>
+              </div>
+            </div>
+
+            <!-- Set 2: Duplicate of the 5 portrait slides for seamless infinite sliding -->
+            <div class="portrait-slide" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="" />
+              <div class="portrait-caption">
+                <strong>Exam Prep Cohorts</strong>
+                <span>Allen &amp; Test Prep</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80" alt="" />
+              <div class="portrait-caption">
+                <strong>Focused Learners</strong>
+                <span>Live Doubt Sessions</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="" />
+              <div class="portrait-caption">
+                <strong>Online Faculty</strong>
+                <span>Udemy &amp; Live Classes</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80" alt="" />
+              <div class="portrait-caption">
+                <strong>Practice &amp; Notes</strong>
+                <span>Structured Modules</span>
+              </div>
+            </div>
+
+            <div class="portrait-slide" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=80" alt="" />
+              <div class="portrait-caption">
+                <strong>Guided Mentorship</strong>
+                <span>Remote Academic Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Simple 4-Step Flow</span>
+        <h2>From Demo to Remote Salary</h2>
+        <p>Everything from profile verification to batch scheduling and salary tracking runs smoothly through our mobile ecosystem.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="workflow-step reveal">
+          <span class="step-badge">STEP 01</span>
+          <h4>Get Teacher Admin App</h4>
+          <p>Download <strong>udemy.apk</strong> and log in to your educator onboarding workspace.</p>
+        </div>
+        <div class="workflow-step reveal">
+          <span class="step-badge">STEP 02</span>
+          <h4>Choose Subject &amp; Track</h4>
+          <p>Pick live teaching, video recording, or doubt-solving across partner platforms.</p>
+        </div>
+        <div class="workflow-step reveal">
+          <span class="step-badge">STEP 03</span>
+          <h4>Complete Quick Demo</h4>
+          <p>Share a short teaching clip or sample lesson plan for academic review.</p>
+        </div>
+        <div class="workflow-step reveal">
+          <span class="step-badge">STEP 04</span>
+          <h4>Teach &amp; Collect Salary</h4>
+          <p>Run assigned sessions or modules and receive monthly remote payouts.</p>
+        </div>
+      </div>
+
+      <!-- APK Download #3 (Mid-Page Spotlight Banner) -->
+      <div class="app-banner reveal">
+        <div>
+          <h3>Teacher Admin App — Your Remote Teaching Command Center</h3>
+          <p>
+            Track active teaching assignments, upload demo sessions, check platform openings, and monitor monthly earnings directly inside the Android Teacher Admin App.
+          </p>
+        </div>
+        <a href="udemy.apk" download="udemy.apk" class="btn-gloss btn-xl" onclick="startApkDownload(event)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Teacher Admin App</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teacher Reviews Section -->
+  <section id="reviews">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Educator Testimonials</span>
+        <h2>Real Voices from Remote Teachers</h2>
+        <p>See how educators and subject specialists turned their teaching skills into consistent monthly remote income.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="gloss-card reveal">
+          <div>
+            <div class="stars-purple">★★★★★</div>
+            <p class="review-quote">
+              “Joining through Airvincible Education got me into live batch teaching and doubt sessions much faster than applying solo. I teach 4 hours every evening from home and earn ₹56,000 a month.”
+            </p>
+          </div>
+          <div class="review-footer">
+            <div class="avatar-gloss">RK</div>
+            <div class="review-meta">
+              <strong>Raghavendra Kulkarni</strong>
+              <span>Physics Faculty • Live &amp; Doubt Cohorts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gloss-card reveal">
+          <div>
+            <div class="stars-purple">★★★★★</div>
+            <p class="review-quote">
+              “I built and recorded structured programming modules for Udemy with full guidance on syllabus pacing and recording quality. Payouts and milestone updates have been super transparent.”
+            </p>
+          </div>
+          <div class="review-footer">
+            <div class="avatar-gloss">SN</div>
+            <div class="review-meta">
+              <strong>Sneha Nair</strong>
+              <span>Software &amp; Python Instructor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gloss-card reveal">
+          <div>
+            <div class="stars-purple">★★★★★</div>
+            <p class="review-quote">
+              “The Teacher Admin App makes checking schedules, demo status, and monthly salary statements effortless. It gave me a clean, structured way to teach online right after my master’s degree.”
+            </p>
+          </div>
+          <div class="review-footer">
+            <div class="avatar-gloss">AM</div>
+            <div class="review-meta">
+              <strong>Arjun Malhotra</strong>
+              <span>Chemistry &amp; Test-Prep Mentor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Section -->
+  <section id="faq" style="padding-top: 20px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers on eligibility, remote schedules, content recording, and getting started with the Teacher Admin App.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Do I need prior online teaching experience to apply?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel" style="max-height: 220px;">
+            <div class="faq-panel-inner">
+              No. Both experienced offline/online teachers and fresh subject graduates with strong command over their topic can apply. A clear 5-minute demo lesson and good communication matter most.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Can I do both live sessions and recorded video content?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              Yes. Educators can choose live interactive teaching, recorded course creation for platforms like Udemy, doubt-solving shifts, or a combination depending on batch availability.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span>How does the Teacher Admin App (udemy.apk) help?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              The Teacher Admin App lets you submit your educator profile, track onboarding and batch assignments, view session schedules, and monitor monthly salary details from your Android device.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Is this role 100% remote?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              Yes, all live sessions, content recordings, and academic mentorship tracks are structured for remote work with a quiet space, reliable internet, and a phone, tablet, or laptop.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Info Section -->
+  <section id="about">
+    <div class="container company-layout">
+      <div class="company-copy reveal">
+        <span class="sec-kicker">About Airvincible Education</span>
+        <h2>Empowering Educators Across Digital Classrooms</h2>
+        <p>
+          <strong>Airvincible Education</strong> connects talented teachers, subject experts, and aspiring instructors with active remote teaching and course-creation opportunities across leading learning platforms.
+        </p>
+        <p>
+          We focus on structured onboarding, clear expectation setting, and steady monthly earning pathways so educators can focus on delivering high-impact lessons rather than hunting for scattered leads.
+        </p>
+
+        <ul class="perks-list">
+          <li><span class="dot"></span> Direct placement pathways into live batches, courses &amp; doubt desks</li>
+          <li><span class="dot"></span> Transparent monthly remote salary &amp; milestone payouts</li>
+          <li><span class="dot"></span> Dedicated onboarding guidance inside the Teacher Admin App</li>
+          <li><span class="dot"></span> Opportunities across STEM, coding, school boards &amp; skill tracks</li>
+        </ul>
+
+        <!-- APK Download #4 (Company Section) -->
+        <a href="udemy.apk" download="udemy.apk" class="btn-gloss" onclick="startApkDownload(event)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Teacher Admin App</span>
+        </a>
+      </div>
+
+      <div class="spec-sheet reveal">
+        <h3>Airvincible Education — Company Profile</h3>
+        <div class="spec-row">
+          <span>Brand Name</span>
+          <span>Airvincible Education</span>
+        </div>
+        <div class="spec-row">
+          <span>Core Focus</span>
+          <span>Remote Educator Placement &amp; Content</span>
+        </div>
+        <div class="spec-row">
+          <span>Work Model</span>
+          <span>100% Remote / Work From Home</span>
+        </div>
+        <div class="spec-row">
+          <span>Teaching Formats</span>
+          <span>Live Classes, Recorded Courses, Doubts</span>
+        </div>
+        <div class="spec-row">
+          <span>Salary Cycle</span>
+          <span>Monthly Bank Transfer</span>
+        </div>
+        <div class="spec-row">
+          <span>Mobile Portal</span>
+          <span>Teacher Admin App (udemy.apk)</span>
+        </div>
+        <div class="spec-row" style="border-bottom: none;">
+          <span>Educator Desk</span>
+          <span>careers@airvincible.in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Glossy CTA -->
+  <div class="final-band">
+    <div class="container">
+      <div class="final-box reveal">
+        <h2>Start Teaching Remotely Today</h2>
+        <p>
+          Download the Teacher Admin App now to begin your educator onboarding with Airvincible Education and unlock teaching and course roles across top platforms.
+        </p>
+
+        <!-- APK Download #5 (Bottom CTA) -->
+        <a href="udemy.apk" download="udemy.apk" class="btn-gloss btn-xl" onclick="startApkDownload(event)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Teacher Admin App</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <a href="#" class="brand-logo" style="color: #ffffff;">
+          <div class="brand-mark">AE</div>
+          <span>Airvincible <em>Education</em></span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#partners">Partners</a>
+          <a href="#roles">Teaching Roles</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">Company Info</a>
+          <a href="udemy.apk" download="udemy.apk" onclick="startApkDownload(event)" style="color: var(--purple-bright); font-weight: 700;">Download Teacher Admin App</a>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        <span>© 2026 Airvincible Education. All rights reserved.</span>
+        <span>Platform names shown belong to their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APK Download Toast -->
+  <div id="apkToast" class="apk-toast" role="status" aria-live="polite">
+    <div class="toast-badge">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <div>
+      <strong style="display: block; font-size: 0.92rem;">Starting download: udemy.apk</strong>
+      <span style="font-size: 0.8rem; color: var(--text-secondary);">Teacher Admin App is downloading to your device.</span>
+    </div>
+  </div>
+
+  <script>
+    // Clean fallback badge if a brand logo fails to load in a restricted network
+    function makeFallbackBadge(text) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      span.style.cssText = 'font-weight:800;font-size:0.78rem;color:#6b21a8;letter-spacing:-0.02em;';
+      return span;
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    // Intersection Observer for Motion Reveals & Counter Animations
+    let countersStarted = false;
+
+    function runCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          el.textContent = current.toLocaleString() + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target.toLocaleString() + suffix;
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.querySelector('.counter') || entry.target.classList.contains('metrics-grid')) {
+            runCounters();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Portrait Slide Controls (Pause/Play + Manual Left/Right Nudge)
+    let manualOffset = 0;
+    let isAutoSliding = true;
+
+    function applyManualOffset() {
+      const track = document.getElementById('portraitTrack');
+      track.style.transform = `translateX(${manualOffset}px)`;
+    }
+
+    function togglePortraitAuto() {
+      const track = document.getElementById('portraitTrack');
+      const btn = document.getElementById('toggleSlideBtn');
+      isAutoSliding = !isAutoSliding;
+
+      if (!isAutoSliding) {
+        track.style.animation = 'none';
+        btn.textContent = '▶';
+      } else {
+        manualOffset = 0;
+        track.style.transform = '';
+        track.style.animation = 'portraitSlideLoop 30s linear infinite';
+        btn.textContent = '❚❚';
+      }
+    }
+
+    function nudgePortraitSlide(direction) {
+      const track = document.getElementById('portraitTrack');
+      const btn = document.getElementById('toggleSlideBtn');
+      isAutoSliding = false;
+      track.style.animation = 'none';
+      btn.textContent = '▶';
+
+      const step = 263;
+      const halfWidth = track.scrollWidth / 2;
+      manualOffset -= direction * step;
+
+      if (manualOffset < -halfWidth) manualOffset = 0;
+      if (manualOffset > 0) manualOffset = -halfWidth + step;
+
+      applyManualOffset();
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const panel = item.querySelector('.faq-panel');
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-panel').style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    }
+
+    // APK Download Handler for udemy.apk
+    let toastTimeout;
+    function startApkDownload(event) {
+      event.preventDefault();
+
+      const toast = document.getElementById('apkToast');
+      toast.classList.add('active');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('active');
+      }, 4500);
+
+      const link = document.createElement('a');
+      link.href = 'udemy.apk';
+      link.setAttribute('download', 'udemy.apk');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
